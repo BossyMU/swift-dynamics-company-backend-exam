@@ -20,4 +20,13 @@ output = number can not be negative
 class Solution:
 
     def find_tailing_zeroes(self, number: int) -> int | str:
-        pass
+        count = 0
+
+        if number < 0:
+            return "number can not be negative"
+        elif number == 0:
+            return 0
+        while number >= 5:
+            number //= 5
+            count += number
+        return count

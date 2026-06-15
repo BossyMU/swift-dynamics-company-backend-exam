@@ -20,4 +20,10 @@ output = list can not blank
 class Solution:
 
     def find_max_index(self, numbers: list) -> int | str:
-        pass
+        result = 0
+        if len(numbers) == 0:
+            return "list can not blank"
+        for i in numbers:
+            if i > result:
+                result = i
+        return result

@@ -20,4 +20,18 @@ output = number can not less than 0
 class Solution:
 
     def number_to_roman(self, number: int) -> str:
-        pass
+        result = []
+        romanMapping = [
+        (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+        (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+        (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")
+        ]
+    
+        for value, symbol in romanMapping:
+            if number == 0:
+                break
+            leftover = number // value
+            result.append(symbol * leftover)
+            number -= value * leftover
+            
+        return "".join(result)
